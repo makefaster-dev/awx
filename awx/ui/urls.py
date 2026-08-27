@@ -15,6 +15,16 @@ from awx_plugins.interfaces._temporary_private_licensing_api import detect_serve
 class IndexView(TemplateView):
     template_name = 'index_awx.html'
 
+    def get(self, request, *args, **kwargs):
+        response = super().get(request, *args, **kwargs)
+        # The UI only requests its translation catalog after the app bundle
+        # has downloaded and executed, putting it late on the first-paint
+        # critical path. Announce it from the document response so the
+        # browser fetches it in parallel with the bundle.
+        lang = (getattr(request, 'LANGUAGE_CODE', None) or 'en').split('-')[0].lower()
+        response['Link'] = f'</locales/{lang}/translation.json>; rel=preload; as=fetch'
+        return response
+
 
 class MigrationsNotran(TemplateView):
     template_name = 'installing.html'
