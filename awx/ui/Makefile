@@ -40,7 +40,6 @@ $(UI_DIR)/src/build/awx: $(UI_DIR)/src $(UI_DIR)/src/node_modules/webpack
 	@echo "=== Building ui ==="
 	@cd $(UI_DIR)/src && PRODUCT="$(PRODUCT)" PUBLIC_PATH=/static/awx/ ROUTE_PREFIX=/ npm run build:awx
 	@mv $(UI_DIR)/src/build/awx/index.html $(UI_DIR)/src/build/awx/index_awx.html
-	@python3 $(UI_DIR)/inline_entry_script.py $(UI_DIR)/src/build/awx/index_awx.html
 	@$(NODE) $(UI_DIR)/precompress-brotli.mjs $(UI_DIR)/src/build/awx
 
 .PHONY: ui/src
