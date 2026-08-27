@@ -1,11 +1,17 @@
 from django.urls import re_path
+from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.cache import cache_control
 from django.views.generic.base import TemplateView
 
 # Shared code for the AWX platform
 from awx_plugins.interfaces._temporary_private_licensing_api import detect_server_product_name
 
 
+# A short, private freshness window lets repeat visits within a minute reuse
+# the cached SPA shell instead of re-rendering and re-downloading it, while
+# still picking up new UI builds quickly.
+@method_decorator(cache_control(private=True, max_age=60), name='dispatch')
 class IndexView(TemplateView):
     template_name = 'index_awx.html'
 

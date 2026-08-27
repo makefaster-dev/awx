@@ -12,6 +12,9 @@ UI_GIT_BRANCH ?= main
 ## Product name to display on the UI used in UI build process
 PRODUCT ?= AWX
 
+## Node binary used for post-build asset processing
+NODE ?= node
+
 .PHONY: ui
 ## Default build target of ui Makefile, builds ui/build
 ui: ui/build
@@ -37,6 +40,7 @@ $(UI_DIR)/src/build/awx: $(UI_DIR)/src $(UI_DIR)/src/node_modules/webpack
 	@echo "=== Building ui ==="
 	@cd $(UI_DIR)/src && PRODUCT="$(PRODUCT)" PUBLIC_PATH=/static/awx/ ROUTE_PREFIX=/ npm run build:awx
 	@mv $(UI_DIR)/src/build/awx/index.html $(UI_DIR)/src/build/awx/index_awx.html
+	@$(NODE) $(UI_DIR)/precompress-brotli.mjs $(UI_DIR)/src/build/awx
 
 .PHONY: ui/src
 ## Clone or link src of UI to ui/src, will re-clone/link/update if necessary.
