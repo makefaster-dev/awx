@@ -25,9 +25,10 @@ http {
 
     sendfile        on;
 
-    # Serve the precompressed .gz siblings the UI build already ships, and
-    # fall back to on-the-fly gzip for text responses (HTML, API JSON) that
-    # have no precompressed sibling.
+    # Serve the precompressed .br/.gz siblings the UI build already ships —
+    # densest codec the client supports first — and fall back to on-the-fly
+    # gzip for text responses (HTML, API JSON) with no precompressed sibling.
+    brotli_static on;
     gzip_static on;
     gzip on;
     gzip_comp_level 5;
