@@ -23,16 +23,6 @@ http {
         ''      close;
     }
 
-    # Content-hashed build artifacts never change under the same name, so
-    # repeat visits can reuse them straight from the browser cache without a
-    # revalidation round trip. Non-hashed files (icons, manifest, locales)
-    # keep the default must-revalidate behavior.
-    map $uri $static_asset_cache_control {
-        default "";
-        "~^{{ (ingress_path + '/static').replace('//', '/') }}/awx/[0-9a-f]{16,}\.[a-zA-Z0-9.]+$" "public, max-age=31536000, immutable";
-        "~^{{ (ingress_path + '/static').replace('//', '/') }}/awx/.+\.[0-9a-f]{8,}\.(css|js)$" "public, max-age=31536000, immutable";
-    }
-
     sendfile        on;
 
     # Serve the precompressed .gz siblings the UI build already ships, and

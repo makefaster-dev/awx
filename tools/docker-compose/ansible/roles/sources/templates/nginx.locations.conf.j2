@@ -1,9 +1,5 @@
 location {{ (ingress_path + '/static').replace('//', '/') }} {
     alias /var/lib/awx/public/static/;
-    add_header Cache-Control $static_asset_cache_control;
-    # add_header in a location replaces the server-level set, so repeat it
-    add_header Strict-Transport-Security max-age=15768000;
-    add_header X-Content-Type-Options nosniff;
 }
 
 location {{ (ingress_path + '/locales').replace('//', '/') }} {
